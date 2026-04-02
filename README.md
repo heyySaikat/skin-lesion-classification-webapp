@@ -8,8 +8,5 @@
 ## Setup
 pip install -r backend/requirements.txt
 
-## Run
-python backend/main.py
-
-## Model
-Download model from: <your drive link>
+## Run Backend
+python -m uvicorn main:app --reload
