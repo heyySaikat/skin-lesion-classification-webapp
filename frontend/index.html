@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Lesion Detection - Upload</title>
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="app" class="app-layout">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo-container">
+                <!-- Stethoscope SVG Icon -->
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path
+                        d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                    <circle cx="20" cy="10" r="2" />
+                </svg>
+                <h1 class="logo-text">DermoScan</h1>
+            </div>
+            <p class="subtitle">AI-powered dermoscopic skin lesion analysis</p>
+        </header>
+
+        <main class="main-content">
+            <!-- UPLOAD CARD -->
+            <section class="upload-section">
+                <div class="card upload-card">
+                    <div id="drop-zone" class="drop-zone" tabindex="0">
+                        <input type="file" id="file-input" accept="image/png, image/jpeg" hidden>
+
+                        <!-- Initial Content -->
+                        <div id="drop-zone-content" class="drop-zone-content">
+                            <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="upload-text"><strong>Drag and drop</strong> your image here<br>or <span
+                                    class="text-accent">click to browse</span></p>
+                            <p class="upload-hint">Supports PNG, JPG (Max 10MB)</p>
+                        </div>
+
+                        <!-- Preview Content (Hidden initially) -->
+                        <div id="preview-container" class="preview-container hidden">
+                            <div class="preview-img-wrapper">
+                                <img id="image-preview" src="" alt="Selected image">
+                            </div>
+                            <div class="file-info">
+                                <p id="file-name" class="file-name">filename.jpg</p>
+                                <p id="file-size" class="file-size">1.2 MB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="run-btn" class="primary-btn run-btn" disabled>
+                        <span id="btn-text" class="btn-text">Run Prediction</span>
+                        <div id="btn-spinner" class="spinner hidden"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- METRICS CARD -->
+            <section class="metrics-section">
+                <div class="card metrics-card">
+                    <h2 class="section-title">
+                        <svg class="icon pulse-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        Model Performance Metrics
+                    </h2>
+                    <div class="metrics-grid">
+                        <div class="metric-tile">
+                            <div class="metric-header">
+                                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                                <span class="metric-label">ACCURACY</span>
+                            </div>
+                            <div class="metric-value">84.81%</div>
+                        </div>
+                        <div class="metric-tile">
+                            <div class="metric-header">
+                                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <circle cx="12" cy="12" r="6"></circle>
+                                    <circle cx="12" cy="12" r="2"></circle>
+                                </svg>
+                                <span class="metric-label">PRECISION</span>
+                            </div>
+                            <div class="metric-value">85.0%</div>
+                        </div>
+                        <div class="metric-tile">
+                            <div class="metric-header">
+                                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M3 2v6h6"></path>
+                                    <path d="M21 12A9 9 0 0 0 6 5.3L3 8"></path>
+                                    <path d="M21 22v-6h-6"></path>
+                                    <path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path>
+                                </svg>
+                                <span class="metric-label">RECALL</span>
+                            </div>
+                            <div class="metric-value">85.4%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONFUSION MATRIX CARD -->
+            <section class="cm-section">
+                <div class="card cm-card">
+                    <h2 class="section-title">Confusion Matrix — EfficientNetB4</h2>
+                    <div class="cm-wrapper">
+                        <div id="confusion-matrix" class="cm-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- DISCLAIMER BANNER -->
+        <div class="disclaimer-banner">
+            <svg class="disclaimer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <p class="disclaimer-text">
+                <strong>Disclaimer:</strong> This tool is powered by an EfficientNetB4 model trained on an augmented
+                version of the
+                <a href="https://www.kaggle.com/datasets/ayaanmustafa/augmented-skincancer-isic/data" target="_blank"
+                    rel="noopener noreferrer" style="color:#1D4ED8;text-decoration:underline;">SkinCancer ISIC
+                    dataset</a>
+                for educational and research purposes only. It is <strong>not</strong> intended for clinical or
+                diagnostic use. Always consult a certified dermatologist for medical advice.<br><br>
+                <strong>About the Dataset:</strong> The training data consists of 9,000 dermoscopic images across 9
+                balanced skin lesion classes (1,000 images per class). Data augmentation techniques — including zooming,
+                horizontal/vertical flipping, and slight rotations — were applied to increase diversity and improve
+                model generalization. The model is designed for CNN-based deep learning classification tasks in medical
+                imaging.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

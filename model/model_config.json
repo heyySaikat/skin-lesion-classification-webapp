@@ -1,0 +1,61 @@
+{
+  "model_file": "effb4_final.keras",
+  "weights_file": "model.weights.h5",
+  "num_classes": 9,
+  "dataset_info": {
+    "name": "Balanced Skin Lesion Dataset",
+    "total_images": 9000,
+    "images_per_class": 1000
+  },
+  "class_names": [
+    "akiec",
+    "bcc",
+    "df",
+    "mel",
+    "nv",
+    "pbk",
+    "scc",
+    "sk",
+    "vasc"
+  ],
+  "class_display": {
+    "akiec": "Actinic Keratosis",
+    "bcc":   "Basal Cell Carcinoma",
+    "df":    "Dermatofibroma",
+    "mel":   "Melanoma",
+    "nv":    "Melanocytic Nevus",
+    "pbk":   "Pigmented Benign Keratosis",
+    "scc":   "Squamous Cell Carcinoma",
+    "sk":    "Seborrheic Keratosis",
+    "vasc":  "Vascular Lesion"
+  },
+  "malignant": [
+    "mel",
+    "bcc",
+    "akiec",
+    "scc"
+  ],
+  "img_size": 380,
+  "idx2label": {
+    "0": "akiec",
+    "1": "bcc",
+    "2": "df",
+    "3": "mel",
+    "4": "nv",
+    "5": "pbk",
+    "6": "scc",
+    "7": "sk",
+    "8": "vasc"
+  },
+  "label2idx": {
+    "akiec": 0,
+    "bcc":   1,
+    "df":    2,
+    "mel":   3,
+    "nv":    4,
+    "pbk":   5,
+    "scc":   6,
+    "sk":    7,
+    "vasc":  8
+  }
+}

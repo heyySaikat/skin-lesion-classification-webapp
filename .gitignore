@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.env
+
+# ML
+*.h5
+*.keras
+*.pt
+
+# large data
+data/

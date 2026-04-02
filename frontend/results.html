@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Lesion Detection - Results</title>
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="app" class="app-layout">
+
+        <!-- HEADER -->
+        <header class="header">
+            <a href="index.html" class="back-link" id="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Analyze another image
+            </a>
+            <div class="logo-container">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path
+                        d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                    <circle cx="20" cy="10" r="2" />
+                </svg>
+                <h1 class="logo-text">DermoScan</h1>
+            </div>
+            <p class="subtitle">AI-powered dermoscopic skin lesion analysis</p>
+        </header>
+
+        <main id="main-content" class="main-content">
+
+            <!-- SKELETON LOADING STATE -->
+            <div id="loading-state" class="results-grid">
+                <div class="card">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-block"></div>
+                    <div class="skeleton skeleton-bar"></div>
+                    <div class="skeleton skeleton-bar"></div>
+                    <div class="skeleton skeleton-bar"></div>
+                </div>
+                <div class="card">
+                    <div class="skeleton skeleton-title"></div>
+                    <div style="display: flex; gap: 16px;">
+                        <div class="skeleton skeleton-block" style="flex: 1; height: 200px;"></div>
+                        <div class="skeleton skeleton-block" style="flex: 1; height: 200px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OOD / ERROR STATE (Hidden by Default) -->
+            <div id="ood-state" class="card ood-warning-card hidden">
+                <svg class="ood-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                    </path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <h2 class="ood-title">Unable to classify this image</h2>
+                <p class="ood-body">This image does not appear to be a dermoscopic skin lesion image. Please upload a
+                    clinical dermoscopy image for accurate analysis.</p>
+                <p id="ood-reason" class="ood-reason">Reason: [Unknown]</p>
+                <a href="index.html" class="primary-btn ood-btn" style="text-decoration:none;">Try another image</a>
+            </div>
+
+            <!-- SUCCESS RESULTS STATE (Hidden by Default) -->
+            <div id="success-state" class="results-grid hidden">
+
+                <!-- LEFT CARD: Prediction -->
+                <div class="card prediction-card">
+                    <div class="pred-header">
+                        <span class="metric-label">PREDICTION</span>
+                        <div class="class-name-container">
+                            <h2 id="pred-class-name" class="class-name">Loading...</h2>
+                            <div class="badge-group">
+                                <span id="risk-badge" class="risk-badge risk-benign hidden">Benign</span>
+                                <span id="pred-badge" class="badge bg-green">Loading</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Low Confidence Warning (shown by JS when confidence < 70%) -->
+                    <div id="low-conf-warning" class="low-conf-warning hidden">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <span>Low confidence &mdash; prediction may be unreliable. Consider consulting a
+                            dermatologist.</span>
+                    </div>
+
+                    <div class="confidence-section">
+                        <span class="metric-label">CONFIDENCE</span>
+                        <div id="confidence-value" class="confidence-value text-green">0%</div>
+                        <div class="main-progress">
+                            <div id="main-progress-fill" class="main-progress-fill fill-green" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="prob-section">
+                        <div class="prob-title">All Class Probabilities :</div>
+                        <div id="prob-rows-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT CARD: Grad-CAM -->
+                <div class="card gradcam-card">
+                    <h2 class="section-title">
+                        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        Model Attention (Grad-CAM)
+                    </h2>
+
+                    <div class="image-comparison">
+                        <div class="img-box">
+                            <div class="img-label">ORIGINAL</div>
+                            <div class="img-container">
+                                <img id="orig-img" src="" alt="Original Image" class="hidden">
+                                <span id="orig-placeholder" class="img-placeholder">Image not available</span>
+                            </div>
+                        </div>
+                        <div class="img-box">
+                            <div class="img-label">HEATMAP OVERLAY</div>
+                            <div class="img-container">
+                                <!-- Grad-CAM image will be populated by gradcam.py output -->
+                                <img id="gradcam-img" src="" alt="Grad-CAM Heatmap" class="hidden">
+                                <span id="gradcam-placeholder" class="img-placeholder">Generating...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="legend-container">
+                        <div class="legend-bar"></div>
+                        <div class="legend-labels">
+                            <span>Low attention</span>
+                            <span>High attention</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- DISCLAIMER BANNER -->
+        <div class="disclaimer-banner">
+            <svg class="disclaimer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <p class="disclaimer-text">
+                <strong>Disclaimer:</strong> This tool is powered by an EfficientNetB4 model trained on an augmented
+                version of the
+                <a href="https://www.kaggle.com/datasets/ayaanmustafa/augmented-skincancer-isic/data" target="_blank"
+                    rel="noopener noreferrer" style="color:#1D4ED8;text-decoration:underline;">SkinCancer ISIC
+                    dataset</a>
+                for educational and research purposes only. It is <strong>not</strong> intended for clinical or
+                diagnostic use. Always consult a certified dermatologist for medical advice.<br><br>
+                <strong>About the Dataset:</strong> The training data consists of 9,000 dermoscopic images across 9
+                balanced skin lesion classes (1,000 images per class). Data augmentation techniques — including zooming,
+                horizontal/vertical flipping, and slight rotations — were applied to increase diversity and improve
+                model generalization. The model is designed for CNN-based deep learning classification tasks in medical
+                imaging.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/results.js"></script>
+</body>
+
+</html>
