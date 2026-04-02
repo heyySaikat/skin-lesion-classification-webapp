@@ -4,8 +4,6 @@ __pycache__/
 .env
 
 # ML
-*.h5
-*.keras
 *.pt
 
 # large data
